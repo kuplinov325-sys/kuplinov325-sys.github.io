@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Servers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <button onclick="window.location.href='index.html'">
+        ← Go back
+    </button>
+
+    <h1>Servers</h1>
+
+    <div class="project-card reveal">
+
+        <img src="images/project1.jpg" class="project-image">
+
+        <h2>MAIN</h2>
+
+        <p>Main server on PulseRust</p>
+
+        <p class="project-date">Created: ???</p>
+
+        <a href="#server-info">Server Info</a>
+
+    </div>
+
+    <div id="server-info" class="server-info reveal">
+
+    <h2>About PulseRust</h2>
+
+    <p>
+        Welcome to PulseRust! Our goal is to provide
+        a smooth Rust experience even on low-end PCs.
+    </p>
+<div class="online-counter">
+
+    <h3>Server Status</h3>
+
+    <p>Players Online</p>
+
+    <div class="online-number">
+        0 <span>/ 0</span>
+    </div>
+
+    <div class="online-status">
+        ● SERVER ONLINE
+    </div>
+
+</div>
+    <h3>Server Features</h3>
+
+    <p>• Optimized performance</p>
+    <p>• Friendly community</p>
+    <p>• Regular updates</p>
+
+</div>
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+
+
+</html>
+
