@@ -3,30 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RustMe Hub — Калькулятор рейдов, вайпы и вики</title>
+    <title>RustMe Hub — Калькулятор рейдов</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background: #0d0f12; color: #e4e6eb; padding: 20px; }
         .container { max-width: 900px; margin: 0 auto; }
-        
-        /* Шапка */
         header {
             display: flex; justify-content: space-between; align-items: center;
             background: #16191f; padding: 16px 24px; border-radius: 14px;
             border: 1px solid #2a2f3a; margin-bottom: 24px;
         }
         .logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
-        .logo span { color: #ce422b; } /* Фирменный цвет Rust */
+        .logo span { color: #ce422b; }
         .badge { background: rgba(206, 66, 43, 0.15); color: #ff6b52; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
-
-        /* Карточки */
         .card {
             background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px;
             padding: 24px; margin-bottom: 24px;
         }
         h2 { color: #ff6b52; margin-bottom: 16px; font-size: 22px; }
-        
-        /* Калькулятор рейдов */
         .raid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .target-box {
             background: #1e222b; border: 1px solid #2f3542; border-radius: 12px;
@@ -39,8 +33,6 @@
             background: #ce422b; color: white; font-size: 18px; font-weight: bold; cursor: pointer;
         }
         .counter span { font-size: 18px; font-weight: bold; min-width: 24px; }
-
-        /* Итоги рейда */
         .results {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
             background: #111318; padding: 16px; border-radius: 12px; border: 1px solid #2a2f3a;
@@ -49,6 +41,7 @@
         .res-item small { color: #8b949e; display: block; margin-bottom: 4px; }
         .res-item strong { font-size: 18px; color: #fff; }
         .sulfur { color: #f5b041 !important; }
+        .sulfur-icon { width: 22px; height: 22px; vertical-align: middle; margin-left: 4px; }
     </style>
 </head>
 <body>
@@ -59,7 +52,6 @@
         <div class="badge">Minecraft 1.21.1 • Без модов</div>
     </header>
 
-    <!-- КАЛЬКУЛЯТОР РЕЙДОВ -->
     <div class="card">
         <h2>💣 Калькулятор рейдов RustMe</h2>
         <p style="color: #9ba1a6; margin-bottom: 18px;">Укажи количество стен и дверей — получи точный расчёт взрывчатки и серы:</p>
@@ -70,7 +62,7 @@
             <div class="res-item"><small>Ракеты (Rockets)</small><strong id="res-rockets">0 шт.</strong></div>
             <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
             <div class="res-item"><small>Сачели (Satchel)</small><strong id="res-satchel">0 шт.</strong></div>
-            
+            <div class="res-item"><small>Нужно Серы (через C4)</small><strong id="res-sulfur" class="sulfur">0 <img src="images/sulfur.png" alt="Сера" class="sulfur-icon"></strong></div>
         </div>
     </div>
 </div>
@@ -83,8 +75,6 @@
         { id: 'hqm', name: 'МВК стена', rockets: 15, c4: 8, satchel: 46, sulfur: 17600, count: 0 },
         { id: 'garage', name: 'Гаражная дверь', rockets: 3, c4: 2, satchel: 9, sulfur: 4400, count: 0 },
         { id: 'metaldoor', name: 'Железная дверь', rockets: 2, c4: 1, satchel: 4, sulfur: 2200, count: 0 }
-        <div class="res-item"><small>Нужно Серы (через C4)</small><strong id="res-sulfur" class="sulfur">0 🟡</strong></div>
-        
     ];
 
     function renderTargets() {
@@ -118,10 +108,7 @@
         document.getElementById('res-rockets').innerText = rockets + ' шт.';
         document.getElementById('res-c4').innerText = c4 + ' шт.';
         document.getElementById('res-satchel').innerText = satchel + ' шт.';
-        document.getElementById('res-sulfur').innerHTML = 
-    sulfur.toLocaleString('ru-RU') + 
-    ' <img src="images/sulfur.png" alt="Сера" style="width: 22px; height: 22px; vertical-align: middle; margin-left: 4px;">';
-            
+        document.getElementById('res-sulfur').innerHTML = sulfur.toLocaleString('ru-RU') + ' <img src="images/sulfur.png" alt="Сера" class="sulfur-icon">';
     }
 
     renderTargets();
@@ -129,9 +116,3 @@
 
 </body>
 </html>
-
-<style>
-    button {
-    margin-left: -30px;
-}
-</style>
