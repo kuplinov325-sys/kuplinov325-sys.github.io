@@ -4,53 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RustMe Hub — Rust in Minecraft</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background: #0d0f12; color: #e4e6eb; padding: 16px 16px 60vh 16px; }
-        .container { max-width: 900px; margin: 0 auto; }
-        header {
-            position: sticky; top: 10px; z-index: 1000;
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            background: rgba(22, 25, 31, 0.95); padding: 12px 18px; border-radius: 14px;
-            border: 1px solid #2a2f3a; margin-bottom: 24px; gap: 10px;
-        }
-        .logo { font-size: 22px; font-weight: 900; color: #fff; text-decoration: none; }
-        .logo span { color: #ce422b; }
-        .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-        .nav-btn {
-            text-decoration: none; color: #9ba1a6; padding: 8px 14px;
-            border-radius: 10px; font-size: 14px; font-weight: 600;
-        }
-        .nav-btn.active {
-            color: #fff; background: #ce422b; border: 1px solid #ff6b52;
-            box-shadow: 0 0 15px rgba(206, 66, 43, 0.6);
-        }
-        .section-block { scroll-margin-top: 90px; margin-bottom: 24px; }
-        .card { background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
-        .badge { display: inline-block; background: rgba(206, 66, 43, 0.15); color: #ff6b52; padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
-        h1 { font-size: 24px; margin-bottom: 10px; }
-        h2 { color: #ff6b52; margin-bottom: 12px; font-size: 20px; }
-        p { color: #9ba1a6; line-height: 1.5; margin-bottom: 14px; }
-        .cta-btn { background: #ce422b; color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-block; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-        .box { background: #1e222b; border: 1px solid #2f3542; border-radius: 12px; padding: 14px; text-align: center; }
-        .box h4 { margin-bottom: 10px; font-size: 15px; }
-        .counter { display: flex; justify-content: center; align-items: center; gap: 12px; }
-        .counter button { width: 34px; height: 34px; border: none; border-radius: 8px; background: #ce422b; color: #fff; font-size: 18px; font-weight: bold; cursor: pointer; }
-        .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; background: #111318; padding: 14px; border-radius: 12px; }
-        .res-item { background: #1a1d24; padding: 10px; border-radius: 8px; }
-        .res-item small { color: #8b949e; display: block; }
-        .sulfur { color: #f5b041 !important; }
-        .sulfur-icon { width: 20px; height: 20px; vertical-align: middle; }
-        .reset-btn { background: #262b36; color: #fff; border: 1px solid #3a4150; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
     <header>
         <a href="#sec-home" class="logo" onclick="setActive('btn-home')">RUST<span>ME</span> HUB</a>
-        <nav class="nav-tabs">
+        <nav class="nav-tabs" id="nav-tabs">
+            <div class="nav-slider" id="nav-slider"></div>
             <a href="#sec-home" id="btn-home" class="nav-btn active" onclick="setActive('btn-home')">Главная</a>
             <a href="#sec-calc" id="btn-calc" class="nav-btn" onclick="setActive('btn-calc')">Калькулятор</a>
             <a href="#sec-play" id="btn-play" class="nav-btn" onclick="setActive('btn-play')">Начать играть</a>
