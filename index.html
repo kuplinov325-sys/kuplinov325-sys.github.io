@@ -6,6 +6,7 @@
     <title>RustMe Hub — Rust in Minecraft | Калькулятор рейдов</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background: #0d0f12; color: #e4e6eb; padding: 16px 16px 65vh 16px; }
         .container { max-width: 900px; margin: 0 auto; }
 
@@ -13,43 +14,48 @@
         header {
             position: sticky; top: 10px; z-index: 1000;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            background: rgba(16, 29, 53, 0.88); backdrop-filter: blur(12px);
+            background: rgba(22, 25, 31, 0.94); backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             padding: 12px 18px; border-radius: 14px;
-            border: 1px solid rgba(79, 140, 255, 0.35); margin-bottom: 24px; gap: 10px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2a2f3a; margin-bottom: 24px; gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
         }
-        .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; cursor: pointer; color: #fff; }
+        .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #fff; text-decoration: none; }
         .logo span { color: #ce422b; }
 
         .nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
         .nav-btn {
+            display: inline-block;
+            text-decoration: none;
             background: transparent;
             border: 1px solid transparent;
-            color: #DCE7F8;
+            color: #9ba1a6;
             padding: 8px 16px;
             border-radius: 10px;
             font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
         }
         .nav-btn:hover {
-            color: #60A5FA;
-            background: rgba(79, 140, 255, 0.1);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
         }
 
-        /* Синий прямоугольник только на активной вкладке */
+        /* КРАСНЫЙ ПРЯМОУГОЛЬНИК ТОЛЬКО НА АКТИВНОЙ ВКЛАДКЕ */
         .nav-btn.active {
             color: #FFFFFF;
-            background: linear-gradient(135deg, #2563EB, #4F8CFF);
-            border: 1px solid #60A5FA;
-            box-shadow: 0 0 18px rgba(79, 140, 255, 0.6);
+            background: linear-gradient(135deg, #b91c1c, #ce422b);
+            border: 1px solid #ff6b52;
+            box-shadow: 0 0 18px rgba(206, 66, 43, 0.65);
         }
 
-        /* Карточки */
-        .section-block { margin-bottom: 28px; }
+        /* Отступ сверху при переходе по якорю, чтобы шапка не закрывала заголовок */
+        .section-block {
+            scroll-margin-top: 90px;
+            margin-bottom: 28px;
+        }
+
         .card {
             background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px;
             padding: 24px; margin-bottom: 20px;
@@ -65,12 +71,13 @@
 
         .cta-btn {
             background: #ce422b; color: #fff; border: none; padding: 12px 22px;
-            border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+            border-radius: 10px; font-size: 15px; font-weight: 700;
             text-decoration: none; display: inline-block;
         }
         .outline-btn {
-            background: transparent; border: 1px solid #4F8CFF; color: #60A5FA;
-            padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+            background: transparent; border: 1px solid #ce422b; color: #ff6b52;
+            padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700;
+            text-decoration: none; display: inline-block;
         }
 
         /* Сетка серверов */
@@ -90,10 +97,10 @@
             background: #1e222b; border: 1px solid #2f3542; border-radius: 12px;
             padding: 14px; text-align: center;
         }
-        .target-box h4 { margin-bottom: 10px; font-size: 15px; }
+        .target-box h4 { margin-bottom: 10px; font-size: 15px; color: #fff; }
         .counter { display: flex; justify-content: center; align-items: center; gap: 12px; }
         .counter button {
-            width: 32px; height: 32px; border: none; border-radius: 8px;
+            width: 34px; height: 34px; border: none; border-radius: 8px;
             background: #ce422b; color: white; font-size: 18px; font-weight: bold; cursor: pointer;
         }
         .counter span { font-size: 18px; font-weight: bold; min-width: 24px; }
@@ -111,7 +118,7 @@
         /* Шаги скачивания */
         .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
         .step-card { background: #1e222b; border: 1px solid #2f3542; border-radius: 12px; padding: 16px; }
-        .step-num { color: #60A5FA; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
+        .step-num { color: #ff6b52; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
         .step-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
         .step-card p { font-size: 14px; margin-bottom: 0; }
     </style>
@@ -119,13 +126,13 @@
 <body>
 
 <div class="container">
-    <!-- МЕНЮ С СИНИМ ПРЯМОУГОЛЬНИКОМ -->
-    <header id="top-header">
-        <div class="logo" onclick="scrollToBlock('sec-home', 'btn-home')">RUST<span>ME</span> HUB</div>
+    <!-- МЕНЮ С КРАСНЫМ ПРЯМОУГОЛЬНИКОМ -->
+    <header>
+        <a href="#sec-home" class="logo" onclick="setActive('btn-home')">RUST<span>ME</span> HUB</a>
         <nav class="nav-tabs">
-            <button type="button" id="btn-home" class="nav-btn active" onclick="scrollToBlock('sec-home', 'btn-home')">Главная</button>
-            <button type="button" id="btn-calc" class="nav-btn" onclick="scrollToBlock('sec-calc', 'btn-calc')">Калькулятор</button>
-            <button type="button" id="btn-play" class="nav-btn" onclick="scrollToBlock('sec-play', 'btn-play')">Начать играть</button>
+            <a href="#sec-home" id="btn-home" class="nav-btn active" onclick="setActive('btn-home')">Главная</a>
+            <a href="#sec-calc" id="btn-calc" class="nav-btn" onclick="setActive('btn-calc')">Калькулятор</a>
+            <a href="#sec-play" id="btn-play" class="nav-btn" onclick="setActive('btn-play')">Начать играть</a>
         </nav>
     </header>
 
@@ -136,12 +143,8 @@
             <h1>Помощник игрока RustMe</h1>
             <p>Быстрый расчёт взрывчатки для рейдов, расписание вайпов и загрузка официального лаунчера без лишней воды и лагов.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button type="button" class="cta-btn" onclick="scrollToBlock('sec-calc', 'btn-calc')">
-                    💣 Перейти к калькулятору
-                </button>
-                <button type="button" class="outline-btn" onclick="scrollToBlock('sec-play', 'btn-play')">
-                    ⬇ Скачать лаунчер
-                </button>
+                <a href="#sec-calc" class="cta-btn" onclick="setActive('btn-calc')">💣 Перейти к калькулятору</a>
+                <a href="#sec-play" class="outline-btn" onclick="setActive('btn-play')">⬇ Скачать лаунчер</a>
             </div>
         </div>
 
@@ -169,35 +172,41 @@
         <div class="card">
             <div class="raid-header">
                 <h2 style="margin: 0;">💣 Калькулятор рейдов</h2>
-                <button type="button" class="reset-btn" onclick="resetCalc()">Сбросить</button>
+                <button type="button" class="reset-btn" onclick="resetAll()">Сбросить</button>
             </div>
             <p>Укажи количество стен и дверей — получи точный расчёт взрывчатки и серы:</p>
 
-            <div class="raid-grid" id="targets"></div>
-
-            <div class="results">
-                <div class="res-item"><small>Ракеты (Rockets)</small><strong id="res-rockets">0 шт.</strong></div>
-                <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
-                <div class="res-item"><small>Сачели (Satchel)</small><strong id="res-satchel">0 шт.</strong></div>
-                <div class="res-item"><small>Нужно Серы</small><strong id="res-sulfur" class="sulfur">0 <img src="images/sulfur.png" alt="Сера" class="sulfur-icon"></strong></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- БЛОК 3: НАЧАТЬ ИГРАТЬ -->
-    <section id="sec-play" class="section-block">
-        <div class="card">
-            <div class="subtitle-badge">RustMe — Rust in Minecraft</div>
-            <h2>🚀 Скачать лаунчер RustMe</h2>
-            <p>Игра запускается через собственный лаунчер проекта — не нужно вручную устанавливать моды или настраивать версии:</p>
-
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-num">ШАГ 01</div>
-                    <h3>Скачай личный лаунчер</h3>
-                    <p>Загрузи официальный лаунчер RustMe на свой ПК (он сам скачает нужные файлы игры).</p>
+            <div class="raid-grid">
+                <div class="target-box">
+                    <h4>Деревянная стена</h4>
+                    <div class="counter">
+                        <button type="button" onclick="upd('wood', -1)">-</button>
+                        <span id="cnt-wood">0</span>
+                        <button type="button" onclick="upd('wood', 1)">+</button>
+                    </div>
                 </div>
-                <div class="step-card">
-                    <div class="step-num">ШАГ 02</div>
-                    <h3>Войди в аккаунт</h3>
-                    
+
+                <div class="target-box">
+                    <h4>Каменная стена</h4>
+                    <div class="counter">
+                        <button type="button" onclick="upd('stone', -1)">-</button>
+                        <span id="cnt-stone">0</span>
+                        <button type="button" onclick="upd('stone', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="target-box">
+                    <h4>Железная стена</h4>
+                    <div class="counter">
+                        <button type="button" onclick="upd('metal', -1)">-</button>
+                        <span id="cnt-metal">0</span>
+                        <button type="button" onclick="upd('metal', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="target-box">
+                    <h4>МВК стена</h4>
+                    <div class="counter">
+                        <button type="button" onclick="upd('hqm', -1)">-</button>
+                        <span id="cnt-hqm">0</span>
+                        
