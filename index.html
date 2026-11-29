@@ -6,14 +6,18 @@
     <title>RustMe Hub — Калькулятор рейдов и старт игры</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background: #0d0f12; color: #e4e6eb; padding: 16px; }
         .container { max-width: 900px; margin: 0 auto; }
 
-        /* Меню навигации */
+        /* Липкое меню навигации */
         header {
+            position: sticky; top: 10px; z-index: 100;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            background: #16191f; padding: 14px 20px; border-radius: 14px;
+            background: rgba(22, 25, 31, 0.92); backdrop-filter: blur(10px);
+            padding: 14px 20px; border-radius: 14px;
             border: 1px solid #2a2f3a; margin-bottom: 24px; gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
         .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
         .logo span { color: #ce422b; }
@@ -40,14 +44,13 @@
             background: #ce422b; color: #fff; box-shadow: 0 0 18px rgba(206, 66, 43, 0.6);
         }
 
-        /* Экраны (вкладки) */
-        .page-section { display: none; }
-        .page-section.active { display: block; }
+        /* Отступ при скролле из-за липкой шапки */
+        .section-block { scroll-margin-top: 90px; }
 
         /* Карточки */
         .card {
             background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px;
-            padding: 24px; margin-bottom: 20px;
+            padding: 24px; margin-bottom: 24px;
         }
         h1 { font-size: 26px; margin-bottom: 12px; }
         h2 { color: #ff6b52; margin-bottom: 14px; font-size: 21px; }
@@ -59,14 +62,7 @@
             text-decoration: none; display: inline-block;
         }
 
-        /* Шаги скачивания */
-        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
-        .step-card { background: #1e222b; border: 1px solid #2f3542; border-radius: 12px; padding: 16px; }
-        .step-num { color: #ff6b52; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
-        .step-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
-        .step-card p { font-size: 14px; margin-bottom: 0; }
-
-        /* Сетка серверов на главной */
+        /* Сетка серверов */
         .servers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
         .server-item { background: #1e222b; padding: 16px; border-radius: 12px; border: 1px solid #2f3542; }
         .server-item h3 { color: #fff; margin-bottom: 6px; font-size: 17px; }
@@ -100,32 +96,39 @@
         .res-item strong { font-size: 18px; color: #fff; }
         .sulfur { color: #f5b041 !important; }
         .sulfur-icon { width: 22px; height: 22px; vertical-align: middle; margin-left: 4px; }
+
+        /* Шаги скачивания */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+        .step-card { background: #1e222b; border: 1px solid #2f3542; border-radius: 12px; padding: 16px; }
+        .step-num { color: #ff6b52; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
+        .step-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
+        .step-card p { font-size: 14px; margin-bottom: 0; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- МЕНЮ -->
+    <!-- ЛИПКОЕ МЕНЮ -->
     <header>
-        <div class="logo" onclick="switchTab('home', document.getElementById('btn-home'))">RUST<span>ME</span> HUB</div>
+        <div class="logo" onclick="goToSection('sec-home', 'btn-home')">RUST<span>ME</span> HUB</div>
         <nav class="nav-tabs">
-            <button id="btn-home" class="tab-btn active" onclick="switchTab('home', this)">Главная</button>
-            <button id="btn-calc" class="tab-btn" onclick="switchTab('calc', this)">Калькулятор</button>
-            <button id="btn-play" class="play-btn" onclick="switchTab('play', this)">▶ Начать играть</button>
+            <button id="btn-home" class="tab-btn active" onclick="goToSection('sec-home', 'btn-home')">Главная</button>
+            <button id="btn-calc" class="tab-btn" onclick="goToSection('sec-calc', 'btn-calc')">Калькулятор</button>
+            <button id="btn-play" class="play-btn" onclick="goToSection('sec-play', 'btn-play')">▶ Начать играть</button>
         </nav>
     </header>
 
-    <!-- ЭКРАН 1: ГЛАВНАЯ -->
-    <section id="tab-home" class="page-section active">
+    <!-- БЛОК 1: ГЛАВНАЯ И ВАЙПЫ -->
+    <section id="sec-home" class="section-block">
         <div class="card">
             <h1>Помощник игрока RustMe</h1>
             <p>Быстрый расчёт взрывчатки для рейдов, расписание вайпов и быстрый старт без лишней воды и лагов.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button class="cta-btn" onclick="switchTab('calc', document.getElementById('btn-calc'))">
-                    💣 Калькулятор рейдов
+                <button class="cta-btn" onclick="goToSection('sec-calc', 'btn-calc')">
+                    💣 Перейти к калькулятору
                 </button>
-                <button class="play-btn" style="padding: 12px 20px; font-size: 15px;" onclick="switchTab('play', document.getElementById('btn-play'))">
-                    Скачать лаунчер
+                <button class="play-btn" style="padding: 12px 20px; font-size: 15px;" onclick="goToSection('sec-play', 'btn-play')">
+                    ⬇ Скачать лаунчер
                 </button>
             </div>
         </div>
@@ -149,8 +152,8 @@
         </div>
     </section>
 
-    <!-- ЭКРАН 2: КАЛЬКУЛЯТОР РЕЙДОВ -->
-    <section id="tab-calc" class="page-section">
+    <!-- БЛОК 2: КАЛЬКУЛЯТОР РЕЙДОВ -->
+    <section id="sec-calc" class="section-block">
         <div class="card">
             <div class="raid-header">
                 <h2 style="margin: 0;">💣 Калькулятор рейдов</h2>
@@ -169,11 +172,11 @@
         </div>
     </section>
 
-    <!-- ЭКРАН 3: НАЧАТЬ ИГРАТЬ (ЗАГОТОВКА ПОД СКАЧИВАНИЕ) -->
-    <section id="tab-play" class="page-section">
+    <!-- БЛОК 3: НАЧАТЬ ИГРАТЬ (СКАЧИВАНИЕ ЛАУНЧЕРА) -->
+    <section id="sec-play" class="section-block">
         <div class="card">
-            <h2>🚀 Как начать играть на RustMe</h2>
-            <p>Следуй простым шагам ниже, чтобы скачать клиент и зайти на сервер за 2 минуты:</p>
+            <h2>🚀 Скачать лаунчер RustMe</h2>
+            <p>Выполни 3 простых шага, чтобы зайти на сервер за пару минут:</p>
 
             <div class="steps-grid">
                 <div class="step-card">
@@ -193,13 +196,12 @@
                 </div>
             </div>
 
-            <!-- Сюда потом подставим прямую ссылку на скачивание -->
             <a href="https://rustme.net" target="_blank" class="cta-btn">⬇ Скачать лаунчер (Windows)</a>
         </div>
     </section>
 </div>
 
 <script>
-    function switchTab(tabName, btnElement) {
-        document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+    // Плавный скролл до нужного блока и подсветка кнопки в меню
+    function goToSection(sectionId, btnId) {
     
