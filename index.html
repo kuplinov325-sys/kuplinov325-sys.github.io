@@ -1,43 +1,130 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseRust - Rust for bad pc</title>
-    <link rel="stylesheet" href="style.css">
+    <title>RustMe Hub — Калькулятор рейдов, вайпы и вики</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0d0f12; color: #e4e6eb; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* Шапка */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #16191f; padding: 16px 24px; border-radius: 14px;
+            border: 1px solid #2a2f3a; margin-bottom: 24px;
+        }
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+        .logo span { color: #ce422b; } /* Фирменный цвет Rust */
+        .badge { background: rgba(206, 66, 43, 0.15); color: #ff6b52; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+        /* Карточки */
+        .card {
+            background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px;
+            padding: 24px; margin-bottom: 24px;
+        }
+        h2 { color: #ff6b52; margin-bottom: 16px; font-size: 22px; }
+        
+        /* Калькулятор рейдов */
+        .raid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .target-box {
+            background: #1e222b; border: 1px solid #2f3542; border-radius: 12px;
+            padding: 14px; text-align: center;
+        }
+        .target-box h4 { margin-bottom: 10px; font-size: 15px; }
+        .counter { display: flex; justify-content: center; align-items: center; gap: 12px; }
+        .counter button {
+            width: 32px; height: 32px; border: none; border-radius: 8px;
+            background: #ce422b; color: white; font-size: 18px; font-weight: bold; cursor: pointer;
+        }
+        .counter span { font-size: 18px; font-weight: bold; min-width: 24px; }
+
+        /* Итоги рейда */
+        .results {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+            background: #111318; padding: 16px; border-radius: 12px; border: 1px solid #2a2f3a;
+        }
+        .res-item { background: #1a1d24; padding: 12px; border-radius: 10px; }
+        .res-item small { color: #8b949e; display: block; margin-bottom: 4px; }
+        .res-item strong { font-size: 18px; color: #fff; }
+        .sulfur { color: #f5b041 !important; }
+    </style>
 </head>
 <body>
 
-    <header class="navbar" id="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-dot"></span> Pulse<span>Rust</span>
-        </a>
-
-        <button class="burger" id="burger-btn" aria-label="Открыть меню">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="nav-menu" id="nav-menu">
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-item">Home</a></li>
-                <li><a href="projects.html" class="nav-item">Servers</a></li>
-                <li><a href="project1.html" class="nav-item">FPS Guide</a></li>
-            </ul>
-            <a href="projects.html" class="nav-cta">Play Now</a>
-        </nav>
+<div class="container">
+    <header>
+        <div class="logo">RUST<span>ME</span> HUB</div>
+        <div class="badge">Minecraft 1.21.1 • Без модов</div>
     </header>
 
-    <main class="hero">
-        <h1>PulseRust</h1>
-        <p>PulseRust - Rust for bad pc</p>
-    </main>
+    <!-- КАЛЬКУЛЯТОР РЕЙДОВ -->
+    <div class="card">
+        <h2>💣 Калькулятор рейдов RustMe</h2>
+        <p style="color: #9ba1a6; margin-bottom: 18px;">Укажи количество стен и дверей — получи точный расчёт взрывчатки и серы:</p>
 
-    <script src="menu.js"></script>
+        <div class="raid-grid" id="targets"></div>
+
+        <div class="results">
+            <div class="res-item"><small>Ракеты (Rockets)</small><strong id="res-rockets">0 шт.</strong></div>
+            <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
+            <div class="res-item"><small>Сачели (Satchel)</small><strong id="res-satchel">0 шт.</strong></div>
+            <div class="res-item"><small>Нужно Серы (через C4)</small><strong id="res-sulfur" class="sulfur">0 🟡</strong></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const raidData = [
+        { id: 'wood', name: 'Деревянная стена', rockets: 2, c4: 1, satchel: 3, sulfur: 2200, count: 0 },
+        { id: 'stone', name: 'Каменная стена', rockets: 4, c4: 2, satchel: 10, sulfur: 4400, count: 0 },
+        { id: 'metal', name: 'Железная стена', rockets: 8, c4: 4, satchel: 23, sulfur: 8800, count: 0 },
+        { id: 'hqm', name: 'МВК стена', rockets: 15, c4: 8, satchel: 46, sulfur: 17600, count: 0 },
+        { id: 'garage', name: 'Гаражная дверь', rockets: 3, c4: 2, satchel: 9, sulfur: 4400, count: 0 },
+        { id: 'metaldoor', name: 'Железная дверь', rockets: 2, c4: 1, satchel: 4, sulfur: 2200, count: 0 }
+    ];
+
+    function renderTargets() {
+        const container = document.getElementById('targets');
+        container.innerHTML = raidData.map((item, index) => `
+            <div class="target-box">
+                <h4>${item.name}</h4>
+                <div class="counter">
+                    <button onclick="changeCount(${index}, -1)">-</button>
+                    <span>${item.count}</span>
+                    <button onclick="changeCount(${index}, 1)">+</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function changeCount(index, delta) {
+        raidData[index].count = Math.max(0, raidData[index].count + delta);
+        renderTargets();
+        calculate();
+    }
+
+    function calculate() {
+        let rockets = 0, c4 = 0, satchel = 0, sulfur = 0;
+        raidData.forEach(item => {
+            rockets += item.rockets * item.count;
+            c4 += item.c4 * item.count;
+            satchel += item.satchel * item.count;
+            sulfur += item.sulfur * item.count;
+        });
+        document.getElementById('res-rockets').innerText = rockets + ' шт.';
+        document.getElementById('res-c4').innerText = c4 + ' шт.';
+        document.getElementById('res-satchel').innerText = satchel + ' шт.';
+        document.getElementById('res-sulfur').innerText = sulfur.toLocaleString('ru-RU') + ' 🟡';
+    }
+
+    renderTargets();
+</script>
+
 </body>
 </html>
+
 <style>
     button {
     margin-left: -30px;
