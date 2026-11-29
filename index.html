@@ -70,7 +70,10 @@
             <div class="res-item"><small>Ракеты (Rockets)</small><strong id="res-rockets">0 шт.</strong></div>
             <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
             <div class="res-item"><small>Сачели (Satchel)</small><strong id="res-satchel">0 шт.</strong></div>
-            <div class="res-item"><small>Нужно Серы (через C4)</small><strong id="res-sulfur" class="sulfur">0 🟡</strong></div>
+            document.getElementById('res-sulfur').innerHTML = 
+    sulfur.toLocaleString('ru-RU') + 
+    ' <img src="images/sulfur.png" alt="Сера" style="width: 22px; height: 22px; vertical-align: middle; margin-left: 4px;">';
+            
         </div>
     </div>
 </div>
