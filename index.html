@@ -70,9 +70,6 @@
             <div class="res-item"><small>Ракеты (Rockets)</small><strong id="res-rockets">0 шт.</strong></div>
             <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
             <div class="res-item"><small>Сачели (Satchel)</small><strong id="res-satchel">0 шт.</strong></div>
-            document.getElementById('res-sulfur').innerHTML = 
-    sulfur.toLocaleString('ru-RU') + 
-    ' <img src="images/sulfur.png" alt="Сера" style="width: 22px; height: 22px; vertical-align: middle; margin-left: 4px;">';
             
         </div>
     </div>
@@ -86,6 +83,8 @@
         { id: 'hqm', name: 'МВК стена', rockets: 15, c4: 8, satchel: 46, sulfur: 17600, count: 0 },
         { id: 'garage', name: 'Гаражная дверь', rockets: 3, c4: 2, satchel: 9, sulfur: 4400, count: 0 },
         { id: 'metaldoor', name: 'Железная дверь', rockets: 2, c4: 1, satchel: 4, sulfur: 2200, count: 0 }
+        <div class="res-item"><small>Нужно Серы (через C4)</small><strong id="res-sulfur" class="sulfur">0 🟡</strong></div>
+        
     ];
 
     function renderTargets() {
@@ -119,7 +118,10 @@
         document.getElementById('res-rockets').innerText = rockets + ' шт.';
         document.getElementById('res-c4').innerText = c4 + ' шт.';
         document.getElementById('res-satchel').innerText = satchel + ' шт.';
-        document.getElementById('res-sulfur').innerText = sulfur.toLocaleString('ru-RU') + ' 🟡';
+        document.getElementById('res-sulfur').innerHTML = 
+    sulfur.toLocaleString('ru-RU') + 
+    ' <img src="images/sulfur.png" alt="Сера" style="width: 22px; height: 22px; vertical-align: middle; margin-left: 4px;">';
+            
     }
 
     renderTargets();
