@@ -72,6 +72,43 @@ document.querySelectorAll('.reveal').forEach(element => {
     observer.observe(element);
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const burgerBtn = document.getElementById("burger-btn");
+    const navMenu = document.getElementById("nav-menu");
+    const navbar = document.getElementById("navbar");
+    const navItems = document.querySelectorAll(".nav-item");
+
+    if (burgerBtn && navMenu) {
+        burgerBtn.addEventListener("click", () => {
+            burgerBtn.classList.toggle("open");
+            navMenu.classList.toggle("open");
+        });
+    }
+
+    const path = window.location.pathname;
+    const isServersPage = path.endsWith("projects.html");
+
+    navItems.forEach(link => {
+        link.classList.remove("active");
+        const href = link.getAttribute("href");
+        if (isServersPage && href === "projects.html") {
+            link.classList.add("active");
+        } else if (!isServersPage && href === "index.html") {
+            link.classList.add("active");
+        }
+    });
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 30) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+});
+</script>
+
 
 </body>
 
