@@ -9,7 +9,9 @@ const targets = [
 ];
 
 function render() {
-    document.getElementById('raid-grid').innerHTML = targets.map((t, i) => `
+    const grid = document.getElementById('raid-grid');
+    if (!grid) return;
+    grid.innerHTML = targets.map((t, i) => `
         <div class="box">
             <h4>${t.name}</h4>
             <div class="counter">
@@ -47,19 +49,42 @@ function calc() {
     document.getElementById('res-sulfur').innerHTML = sulf.toLocaleString('ru-RU') + ' <img src="images/sulfur.png" class="sulfur-icon">';
 }
 
+function moveSlider(btn) {
+    const slider = document.getElementById('nav-slider');
+    if (!slider || !btn) return;
+    slider.style.width = btn.offsetWidth + 'px';
+    slider.style.height = btn.offsetHeight + 'px';
+    slider.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
+}
+
 function setActive(id) {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    const activeBtn = document.getElementById(id);
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        moveSlider(activeBtn);
+    }
 }
 
 window.addEventListener('scroll', () => {
     const pos = window.scrollY + 180;
-    const calcY = document.getElementById('sec-calc').offsetTop;
-    const playY = document.getElementById('sec-play').offsetTop;
-    if (pos >= playY) setActive('btn-play');
-    else if (pos >= calcY) setActive('btn-calc');
+    const calcEl = document.getElementById('sec-calc');
+    const playEl = document.getElementById('sec-play');
+    if (!calcEl || !playEl) return;
+
+    if (pos >= playEl.offsetTop) setActive('btn-play');
+    else if (pos >= calcEl.offsetTop) setActive('btn-calc');
     else setActive('btn-home');
 });
 
+window.addEventListener('load', () => {
+    const activeBtn = document.querySelector('.nav-btn.active');
+    if (activeBtn) moveSlider(activeBtn);
+});
+
+window.addEventListener('resize', () => {
+    const activeBtn = document.querySelector('.nav-btn.active');
+    if (activeBtn) moveSlider(activeBtn);
+});
+
 render();
-      
