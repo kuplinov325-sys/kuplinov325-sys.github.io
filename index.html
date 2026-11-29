@@ -3,54 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RustMe Hub — Калькулятор рейдов и старт игры</title>
+    <title>RustMe Hub — Rust in Minecraft | Калькулятор рейдов</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background: #0d0f12; color: #e4e6eb; padding: 16px 16px 55vh 16px; }
+        body { background: #0d0f12; color: #e4e6eb; padding: 16px 16px 65vh 16px; }
         .container { max-width: 900px; margin: 0 auto; }
 
         /* Липкое меню навигации */
         header {
-            position: sticky; top: 10px; z-index: 100;
+            position: sticky; top: 10px; z-index: 1000;
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            background: rgba(22, 25, 31, 0.92); backdrop-filter: blur(10px);
-            padding: 14px 20px; border-radius: 14px;
-            border: 1px solid #2a2f3a; margin-bottom: 24px; gap: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            background: rgba(16, 29, 53, 0.88); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 18px; border-radius: 14px;
+            border: 1px solid rgba(79, 140, 255, 0.35); margin-bottom: 24px; gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
         }
-        .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+        .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; cursor: pointer; color: #fff; }
         .logo span { color: #ce422b; }
 
-        .nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        .tab-btn {
-            background: transparent; border: 1px solid transparent; color: #9ba1a6;
-            padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: 0.2s;
+        .nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #DCE7F8;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
         }
-        .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-        .tab-btn.active {
-            background: #ce422b; color: #fff; border-color: #ff6b52;
-            box-shadow: 0 0 15px rgba(206, 66, 43, 0.4);
+        .nav-btn:hover {
+            color: #60A5FA;
+            background: rgba(79, 140, 255, 0.1);
         }
 
-        /* Кнопка Начать играть */
-        .play-btn {
-            background: rgba(206, 66, 43, 0.15); border: 1px solid #ce422b; color: #ff6b52;
-            padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
-            cursor: pointer; transition: 0.2s;
+        /* Синий прямоугольник только на активной вкладке */
+        .nav-btn.active {
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #2563EB, #4F8CFF);
+            border: 1px solid #60A5FA;
+            box-shadow: 0 0 18px rgba(79, 140, 255, 0.6);
         }
-        .play-btn:hover, .play-btn.active {
-            background: #ce422b; color: #fff; box-shadow: 0 0 18px rgba(206, 66, 43, 0.6);
-        }
-
-        /* Отступ при скролле из-за липкой шапки */
-        .section-block { scroll-margin-top: 90px; }
 
         /* Карточки */
+        .section-block { margin-bottom: 28px; }
         .card {
             background: #16191f; border: 1px solid #2a2f3a; border-radius: 16px;
-            padding: 24px; margin-bottom: 24px;
+            padding: 24px; margin-bottom: 20px;
+        }
+        .subtitle-badge {
+            display: inline-block; background: rgba(206, 66, 43, 0.15); color: #ff6b52;
+            padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            margin-bottom: 12px;
         }
         h1 { font-size: 26px; margin-bottom: 12px; }
         h2 { color: #ff6b52; margin-bottom: 14px; font-size: 21px; }
@@ -60,6 +67,10 @@
             background: #ce422b; color: #fff; border: none; padding: 12px 22px;
             border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
             text-decoration: none; display: inline-block;
+        }
+        .outline-btn {
+            background: transparent; border: 1px solid #4F8CFF; color: #60A5FA;
+            padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
         }
 
         /* Сетка серверов */
@@ -100,7 +111,7 @@
         /* Шаги скачивания */
         .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
         .step-card { background: #1e222b; border: 1px solid #2f3542; border-radius: 12px; padding: 16px; }
-        .step-num { color: #ff6b52; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
+        .step-num { color: #60A5FA; font-weight: 900; font-size: 14px; margin-bottom: 6px; }
         .step-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
         .step-card p { font-size: 14px; margin-bottom: 0; }
     </style>
@@ -108,26 +119,27 @@
 <body>
 
 <div class="container">
-    <!-- ЛИПКОЕ МЕНЮ -->
-    <header>
-        <div class="logo" onclick="goToSection('sec-home', 'btn-home')">RUST<span>ME</span> HUB</div>
+    <!-- МЕНЮ С СИНИМ ПРЯМОУГОЛЬНИКОМ -->
+    <header id="top-header">
+        <div class="logo" onclick="scrollToBlock('sec-home', 'btn-home')">RUST<span>ME</span> HUB</div>
         <nav class="nav-tabs">
-            <button id="btn-home" class="tab-btn active" onclick="goToSection('sec-home', 'btn-home')">Главная</button>
-            <button id="btn-calc" class="tab-btn" onclick="goToSection('sec-calc', 'btn-calc')">Калькулятор</button>
-            <button id="btn-play" class="play-btn" onclick="goToSection('sec-play', 'btn-play')">▶ Начать играть</button>
+            <button type="button" id="btn-home" class="nav-btn active" onclick="scrollToBlock('sec-home', 'btn-home')">Главная</button>
+            <button type="button" id="btn-calc" class="nav-btn" onclick="scrollToBlock('sec-calc', 'btn-calc')">Калькулятор</button>
+            <button type="button" id="btn-play" class="nav-btn" onclick="scrollToBlock('sec-play', 'btn-play')">Начать играть</button>
         </nav>
     </header>
 
     <!-- БЛОК 1: ГЛАВНАЯ И ВАЙПЫ -->
     <section id="sec-home" class="section-block">
         <div class="card">
+            <div class="subtitle-badge">RustMe — Rust in Minecraft</div>
             <h1>Помощник игрока RustMe</h1>
-            <p>Быстрый расчёт взрывчатки для рейдов, расписание вайпов и быстрый старт без лишней воды и лагов.</p>
+            <p>Быстрый расчёт взрывчатки для рейдов, расписание вайпов и загрузка официального лаунчера без лишней воды и лагов.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button class="cta-btn" onclick="goToSection('sec-calc', 'btn-calc')">
+                <button type="button" class="cta-btn" onclick="scrollToBlock('sec-calc', 'btn-calc')">
                     💣 Перейти к калькулятору
                 </button>
-                <button class="play-btn" style="padding: 12px 20px; font-size: 15px;" onclick="goToSection('sec-play', 'btn-play')">
+                <button type="button" class="outline-btn" onclick="scrollToBlock('sec-play', 'btn-play')">
                     ⬇ Скачать лаунчер
                 </button>
             </div>
@@ -157,7 +169,7 @@
         <div class="card">
             <div class="raid-header">
                 <h2 style="margin: 0;">💣 Калькулятор рейдов</h2>
-                <button class="reset-btn" onclick="resetCalc()">Сбросить</button>
+                <button type="button" class="reset-btn" onclick="resetCalc()">Сбросить</button>
             </div>
             <p>Укажи количество стен и дверей — получи точный расчёт взрывчатки и серы:</p>
 
@@ -172,131 +184,20 @@
         </div>
     </section>
 
-    <!-- БЛОК 3: НАЧАТЬ ИГРАТЬ (СКАЧИВАНИЕ ЛАУНЧЕРА) -->
+    <!-- БЛОК 3: НАЧАТЬ ИГРАТЬ -->
     <section id="sec-play" class="section-block">
         <div class="card">
+            <div class="subtitle-badge">RustMe — Rust in Minecraft</div>
             <h2>🚀 Скачать лаунчер RustMe</h2>
-            <p>Выполни 3 простых шага, чтобы зайти на сервер за пару минут:</p>
+            <p>Игра запускается через собственный лаунчер проекта — не нужно вручную устанавливать моды или настраивать версии:</p>
 
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-num">ШАГ 01</div>
-                    <h3>Скачай лаунчер</h3>
-                    <p>Загрузи официальный лаунчер под Windows или macOS (поддерживается Minecraft 1.21.1).</p>
+                    <h3>Скачай личный лаунчер</h3>
+                    <p>Загрузи официальный лаунчер RustMe на свой ПК (он сам скачает нужные файлы игры).</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">ШАГ 02</div>
-                    <h3>Авторизуйся</h3>
-                    <p>Создай аккаунт или войди под своим ником в лаунчере.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">ШАГ 03</div>
-                    <h3>Выбери сервер</h3>
-                    <p>Запусти клиент, выбери Solo, Duo, Trio или Unlimited и выживай!</p>
-                </div>
-            </div>
-
-            <a href="https://rustme.net" target="_blank" class="cta-btn">⬇ Скачать лаунчер (Windows)</a>
-        </div>
-    </section>
-</div>
-
-<script>
-    // Плавный скролл до нужного блока и подсветка кнопки в меню
-    function goToSection(sectionId, btnId) 
-    
-    
-    // Плавный скролл до нужного блока и подсветка кнопки
-    function goToSection(sectionId, btnId) {
-        const target = document.getElementById(sectionId);
-        const headerHeight = document.querySelector('header').offsetHeight + 20;
-        if (target) {
-            const topPos = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-            window.scrollTo({
-                top: topPos,
-                behavior: 'smooth'
-            });
-        }
-        setActiveBtn(btnId);
-    }
-
-    function setActiveBtn(btnId) {
-        document.querySelectorAll('.tab-btn, .play-btn').forEach(btn => btn.classList.remove('active'));
-        const activeBtn = document.getElementById(btnId);
-        if (activeBtn) activeBtn.classList.add('active');
-    }
-
-    // Автоподсветка меню при ручной прокрутке
-    window.addEventListener('scroll', () => {
-        const scrollPos = window.scrollY + 180;
-        const calcTop = document.getElementById('sec-calc').offsetTop;
-        const playTop = document.getElementById('sec-play').offsetTop;
-
-        if (scrollPos >= playTop) {
-            setActiveBtn('btn-play');
-        } else if (scrollPos >= calcTop) {
-            setActiveBtn('btn-calc');
-        } else {
-            setActiveBtn('btn-home');
-        }
-    });
-
-    // База конструкций для рейда
-    const raidData = [
-        { id: 'wood', name: 'Деревянная стена', rockets: 2, c4: 1, satchel: 3, sulfur: 2800, count: 0 },
-        { id: 'stone', name: 'Каменная стена', rockets: 4, c4: 2, satchel: 10, sulfur: 5600, count: 0 },
-        { id: 'metal', name: 'Железная стена', rockets: 8, c4: 4, satchel: 23, sulfur: 11200, count: 0 },
-        { id: 'hqm', name: 'МВК стена', rockets: 15, c4: 8, satchel: 46, sulfur: 21000, count: 0 },
-        { id: 'garage', name: 'Гаражная дверь', rockets: 3, c4: 2, satchel: 9, sulfur: 4400, count: 0 },
-        { id: 'metaldoor', name: 'Железная дверь', rockets: 2, c4: 1, satchel: 4, sulfur: 2800, count: 0 }
-    ];
-
-    // Отрисовка карточек стен и дверей
-    function renderTargets() {
-        const container = document.getElementById('targets');
-        container.innerHTML = raidData.map((item, index) => `
-            <div class="target-box">
-                <h4>${item.name}</h4>
-                <div class="counter">
-                    <button onclick="changeCount(${index}, -1)">-</button>
-                    <span>${item.count}</span>
-                    <button onclick="changeCount(${index}, 1)">+</button>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    // Изменение количества по + и -
-    function changeCount(index, delta) {
-        raidData[index].count = Math.max(0, raidData[index].count + delta);
-        renderTargets();
-        calculate();
-    }
-
-    // Кнопка сброса
-    function resetCalc() {
-        raidData.forEach(item => item.count = 0);
-        renderTargets();
-        calculate();
-    }
-
-    // Подсчёт ракет, сишек, сачелей и серы
-    function calculate() {
-        let rockets = 0, c4 = 0, satchel = 0, sulfur = 0;
-        raidData.forEach(item => {
-            rockets += item.rockets * item.count;
-            c4 += item.c4 * item.count;
-            satchel += item.satchel * item.count;
-            sulfur += item.sulfur * item.count;
-        });
-        document.getElementById('res-rockets').innerText = rockets + ' шт.';
-        document.getElementById('res-c4').innerText = c4 + ' шт.';
-        document.getElementById('res-satchel').innerText = satchel + ' шт.';
-        document.getElementById('res-sulfur').innerHTML = sulfur.toLocaleString('ru-RU') + ' <img src="images/sulfur.png" alt="Сера" class="sulfur-icon">';
-    }
-
-    // Первый запуск при загрузке страницы
-    renderTargets();
-</script>
-
-    
+                    <h3>Войди в аккаунт</h3>
+                    
