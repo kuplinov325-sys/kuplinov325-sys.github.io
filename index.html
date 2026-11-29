@@ -203,5 +203,100 @@
 
 <script>
     // Плавный скролл до нужного блока и подсветка кнопки в меню
+    function goToSection(sectionId, btnId) 
+    
+    
+    // Плавный скролл до нужного блока и подсветка кнопки
     function goToSection(sectionId, btnId) {
+        const target = document.getElementById(sectionId);
+        const headerHeight = document.querySelector('header').offsetHeight + 20;
+        if (target) {
+            const topPos = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            window.scrollTo({
+                top: topPos,
+                behavior: 'smooth'
+            });
+        }
+        setActiveBtn(btnId);
+    }
+
+    function setActiveBtn(btnId) {
+        document.querySelectorAll('.tab-btn, .play-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById(btnId);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Автоподсветка меню при ручной прокрутке
+    window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 180;
+        const calcTop = document.getElementById('sec-calc').offsetTop;
+        const playTop = document.getElementById('sec-play').offsetTop;
+
+        if (scrollPos >= playTop) {
+            setActiveBtn('btn-play');
+        } else if (scrollPos >= calcTop) {
+            setActiveBtn('btn-calc');
+        } else {
+            setActiveBtn('btn-home');
+        }
+    });
+
+    // База конструкций для рейда
+    const raidData = [
+        { id: 'wood', name: 'Деревянная стена', rockets: 2, c4: 1, satchel: 3, sulfur: 2800, count: 0 },
+        { id: 'stone', name: 'Каменная стена', rockets: 4, c4: 2, satchel: 10, sulfur: 5600, count: 0 },
+        { id: 'metal', name: 'Железная стена', rockets: 8, c4: 4, satchel: 23, sulfur: 11200, count: 0 },
+        { id: 'hqm', name: 'МВК стена', rockets: 15, c4: 8, satchel: 46, sulfur: 21000, count: 0 },
+        { id: 'garage', name: 'Гаражная дверь', rockets: 3, c4: 2, satchel: 9, sulfur: 4400, count: 0 },
+        { id: 'metaldoor', name: 'Железная дверь', rockets: 2, c4: 1, satchel: 4, sulfur: 2800, count: 0 }
+    ];
+
+    // Отрисовка карточек стен и дверей
+    function renderTargets() {
+        const container = document.getElementById('targets');
+        container.innerHTML = raidData.map((item, index) => `
+            <div class="target-box">
+                <h4>${item.name}</h4>
+                <div class="counter">
+                    <button onclick="changeCount(${index}, -1)">-</button>
+                    <span>${item.count}</span>
+                    <button onclick="changeCount(${index}, 1)">+</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Изменение количества по + и -
+    function changeCount(index, delta) {
+        raidData[index].count = Math.max(0, raidData[index].count + delta);
+        renderTargets();
+        calculate();
+    }
+
+    // Кнопка сброса
+    function resetCalc() {
+        raidData.forEach(item => item.count = 0);
+        renderTargets();
+        calculate();
+    }
+
+    // Подсчёт ракет, сишек, сачелей и серы
+    function calculate() {
+        let rockets = 0, c4 = 0, satchel = 0, sulfur = 0;
+        raidData.forEach(item => {
+            rockets += item.rockets * item.count;
+            c4 += item.c4 * item.count;
+            satchel += item.satchel * item.count;
+            sulfur += item.sulfur * item.count;
+        });
+        document.getElementById('res-rockets').innerText = rockets + ' шт.';
+        document.getElementById('res-c4').innerText = c4 + ' шт.';
+        document.getElementById('res-satchel').innerText = satchel + ' шт.';
+        document.getElementById('res-sulfur').innerHTML = sulfur.toLocaleString('ru-RU') + ' <img src="images/sulfur.png" alt="Сера" class="sulfur-icon">';
+    }
+
+    // Первый запуск при загрузке страницы
+    renderTargets();
+</script>
+
     
