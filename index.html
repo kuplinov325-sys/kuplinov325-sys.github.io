@@ -7,30 +7,79 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="bg-canvas"></canvas>
+
 <div class="container">
     <header>
-        <a href="#sec-home" class="logo" onclick="setActive('btn-home')">RUST<span>ME</span> HUB</a>
+        <a href="#sec-about" class="logo" onclick="setActive('btn-about', true)">RUST<span>ME</span> HUB</a>
         <nav class="nav-tabs" id="nav-tabs">
             <div class="nav-slider" id="nav-slider"></div>
-            <a href="#sec-home" id="btn-home" class="nav-btn active" onclick="setActive('btn-home')">Главная</a>
-            <a href="#sec-calc" id="btn-calc" class="nav-btn" onclick="setActive('btn-calc')">Калькулятор</a>
-            <a href="#sec-play" id="btn-play" class="nav-btn" onclick="setActive('btn-play')">Начать играть</a>
+            <a href="#sec-about" id="btn-about" class="nav-btn active" onclick="setActive('btn-about', true)">О проекте</a>
+            <a href="#sec-home" id="btn-home" class="nav-btn" onclick="setActive('btn-home', true)">Главная</a>
+            <a href="#sec-calc" id="btn-calc" class="nav-btn" onclick="setActive('btn-calc', true)">Калькулятор</a>
+            <a href="#sec-stats" id="btn-stats" class="nav-btn" onclick="setActive('btn-stats', true)">Статистика</a>
+            <a href="#sec-play" id="btn-play" class="nav-btn" onclick="setActive('btn-play', true)">Начать играть</a>
         </nav>
     </header>
+
+    <!-- САМОЕ ПЕРВОЕ ОКОШКО СВЕРХУ -->
+    <section id="sec-about" class="section-block">
+        <div class="card">
+            <div class="badge">О сервере</div>
+            <h2> Что такое RustMe?</h2>
+            <p><strong>RustMe</strong> — крупнейший проект, переносящий атмосферу и механику выживания Rust в мир Minecraft на собственном клиенте с 3D-оружием, транспортом и строительством баз.</p>
+
+            <div class="about-grid">
+                <div class="about-item">
+                    
+                    <div>
+                        <h4></h4>
+                        <p>Реалистичная отдача, обвесы, кастомные модели брони и взрывчатки без модов сторонних лаунчеров.</p>
+                    </div>
+                </div>
+
+                <div class="about-item">
+                    
+                    <div>
+                        <h4>Строительство и рейды</h4>
+                        <p>Улучшение стен от дерева до МВК, шкафы с инструментами, ловушки, турели и полноценные клановые рейды.</p>
+                    </div>
+                </div>
+
+                <div class="about-item">
+                    
+                    <div>
+                        <h4>Ивенты и РТ</h4>
+                        <p>Нефтяные вышки, Карго, патрульный вертолёт, Чинук и уникальные монументы с топовым лутом.</p>
+                    </div>
+                </div>
+
+                <div class="about-item">
+                    
+                    <div>
+                        <h4>Регулярные вайпы</h4>
+                        <p>От понедельника до пятницы с разным лимитом игроков в команде (Solo / Duo / Trio / Max).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section id="sec-home" class="section-block">
         <div class="card">
             <div class="badge">RustMe — Rust in Minecraft</div>
             <h1>Помощник игрока RustMe</h1>
-            <p>Быстрый расчёт взрывчатки для рейдов и загрузка официального лаунчера.</p>
-            <a href="#sec-calc" class="cta-btn" onclick="setActive('btn-calc')">💣 Калькулятор рейдов</a>
+            <p>Быстрый расчёт взрывчатки для рейдов, калькулятор плавки и загрузка официального лаунчера.</p>
+            <a href="#sec-calc" class="cta-btn" onclick="setActive('btn-calc', true)">💣 Калькулятор рейдов</a>
         </div>
     </section>
+
+
 
     <section id="sec-calc" class="section-block">
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h2 style="margin:0;">💣 Калькулятор рейдов</h2>
+                <h2 style="margin:0;"> Калькулятор рейдов</h2>
                 <button type="button" class="reset-btn" onclick="resetAll()">Сбросить</button>
             </div>
             <div class="grid" id="raid-grid"></div>
@@ -38,10 +87,117 @@
                 <div class="res-item"><small>Ракеты</small><strong id="res-rockets">0 шт.</strong></div>
                 <div class="res-item"><small>Сишки (C4)</small><strong id="res-c4">0 шт.</strong></div>
                 <div class="res-item"><small>Сачели</small><strong id="res-satchel">0 шт.</strong></div>
-                <div class="res-item"><small>Нужно Серы</small><strong id="res-sulfur" class="sulfur">0 <img src="images/sulfur.png" class="sulfur-icon"></strong></div>
+                <div class="res-item"><small>Нужно Серы</small><strong id="res-sulfur" class="sulfur">0 <img src="images/sulfur.png" class="sulfur-icon" alt=""></strong></div>
             </div>
         </div>
     </section>
+
+    <section id="sec-stats" class="section-block">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;">📊 Статистика игрока</h2>
+                <button type="button" class="reset-btn" onclick="resetStats()">Сбросить вайп</button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="player-nick" placeholder="Введи ник на RustMe..." oninput="saveNick()">
+                <button type="button" class="cta-btn" onclick="openOfficialProfile()">🔍 Найти на RustMe</button>
+            </div>
+
+            <div class="stats-summary">
+                <div class="res-item">
+                    <small>Игрок</small>
+                    <strong id="stat-nick-display">Не указан</strong>
+                </div>
+                <div class="res-item">
+                    <small>Соотношение K/D</small>
+                    <strong id="stat-kd" class="sulfur">0.00</strong>
+                </div>
+                <div class="res-item">
+                    <small>Ранг выжившего</small>
+                    <strong id="stat-rank">Новичок</strong>
+                </div>
+            </div>
+
+            <div class="grid" id="stats-grid"></div>
+        </div>
+    </section>
+        <section id="sec-binds" class="section-block">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;"> Команды и бинды RustMe</h2>
+                <span class="badge" style="margin:0;">Кликни для копирования</span>
+            </div>
+            <p>Нажми на любую карточку, чтобы мгновенно скопировать команду в буфер обмена.</p>
+
+            <div class="binds-grid">
+                <div class="bind-item" onclick="copyCmd(this, '/kit')">
+                    <div class="bind-info">
+                        <strong>/kit</strong>
+                        <small>Открыть меню наборов</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/sethome 1')">
+                    <div class="bind-info">
+                        <strong>/sethome 1</strong>
+                        <small>Сохранить точку дома</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/home 1')">
+                    <div class="bind-info">
+                        <strong>/home 1</strong>
+                        <small>Телепорт домой</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/tpr ')">
+                    <div class="bind-info">
+                        <strong>/tpr [ник]</strong>
+                        <small>Запрос телепортации к игроку</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/tpa')">
+                    <div class="bind-info">
+                        <strong>/tpa</strong>
+                        <small>Принять запрос телепортации</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/clan')">
+                    <div class="bind-info">
+                        <strong>/clan</strong>
+                        <small>Управление кланом и союзниками</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/trade ')">
+                    <div class="bind-info">
+                        <strong>/trade [ник]</strong>
+                        <small>Безопасный обмен вещами</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+
+                <div class="bind-item" onclick="copyCmd(this, '/remove')">
+                    <div class="bind-info">
+                        <strong>/remove</strong>
+                        <small>Режим удаления своих построек</small>
+                    </div>
+                    <span class="copy-tag">Копировать</span>
+                </div>
+            </div>
+        </div>
+    </section>
+        
 
     <section id="sec-play" class="section-block">
         <div class="card">
@@ -52,6 +208,8 @@
         </div>
     </section>
 </div>
+<button type="button" id="scroll-top" class="scroll-top-btn" onclick="scrollToTop()" title="Наверх">↑</button>
+<script src="app.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
